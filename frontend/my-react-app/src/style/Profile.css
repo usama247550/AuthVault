@@ -1,0 +1,53 @@
+.profile-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: start;
+}
+
+.profile-card {
+  background: white;
+  padding: 25px 30px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.profile-img-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #0d6efd;
+  padding: 5px;
+  background: white;
+}
+
+.profile-info h5 {
+  font-weight: 600;
+}
+
+.joined-date {
+  color: gray;
+  font-size: 13px;
+}
+
+.profile-actions {
+  margin-top: 25px;
+}
+
+.profile-actions .btn {
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-card {
+    padding: 20px;
+  }
+}
