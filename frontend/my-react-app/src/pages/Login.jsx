@@ -26,10 +26,7 @@ const Login = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     const { email, password } = formData;
-    const myForm = new FormData();
-    myForm.set("email", email);
-    myForm.set("password", password);
-    dispatch(login(myForm));
+    dispatch(login({ email, password }));
   };
   useEffect(() => {
     if (success) {
@@ -105,3 +102,4 @@ const Login = () => {
 };
 
 export default Login;
+

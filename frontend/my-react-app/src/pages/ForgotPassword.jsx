@@ -14,9 +14,7 @@ const ForgotPassword = () => {
   const dispatch = useDispatch();
   const handleSubmit = (e) => {
     e.preventDefault();
-    const myForm = new FormData();
-    myForm.set("email", email);
-    dispatch(forgotPassword(myForm));
+    dispatch(forgotPassword({ email }));
   };
 
   useEffect(() => {
@@ -74,3 +72,4 @@ const ForgotPassword = () => {
 };
 
 export default ForgotPassword;
+

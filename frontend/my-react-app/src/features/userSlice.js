@@ -1,19 +1,18 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import axiosInstance from "../api/axiosInstance.js";
 
 // PROFILE API
 export const profile = createAsyncThunk(
   "auth/profile",
   async (_, { rejectWithValue }) => {
     try {
-      const link = "/api/v1/profile";
       const config = {
         headers: {
           "Content-Type": "application/json",
         },
       };
-      const { data } = await axios.get(link, config);
+      const { data } = await axiosInstance.get("/api/v1/profile", config);
       return data;
     } catch (error) {
       return rejectWithValue(error.response?.data);
@@ -26,13 +25,16 @@ export const updateProfile = createAsyncThunk(
   "auth/updateProfile",
   async (myForm, { rejectWithValue }) => {
     try {
-      const link = "/api/v1/profile/update";
       const config = {
         headers: {
           "Content-Type": "multipart/form-data",
         },
       };
-      const { data } = await axios.put(link, myForm, config);
+      const { data } = await axiosInstance.put(
+        "/api/v1/profile/update",
+        myForm,
+        config,
+      );
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -47,14 +49,17 @@ export const updatePassword = createAsyncThunk(
   "auth/updatePassword",
   async (myForm, { rejectWithValue }) => {
     try {
-      const link = "/api/v1/password/update";
       const config = {
         headers: {
           "Content-Type": "application/json",
         },
       };
 
-      const { data } = await axios.put(link, myForm, config);
+      const { data } = await axiosInstance.put(
+        "/api/v1/password/update",
+        myForm,
+        config,
+      );
       return data;
     } catch (error) {
       return rejectWithValue(

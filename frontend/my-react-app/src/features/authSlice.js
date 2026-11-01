@@ -1,19 +1,18 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import axiosInstance from "../api/axiosInstance.js";
 
 // REGISTER API
 export const register = createAsyncThunk(
   "auth/registerUser",
   async (myForm, { rejectWithValue }) => {
     try {
-      const link = "/api/v1/register";
       const config = {
         headers: {
           "Content-Type": "multipart/form-data",
         },
       };
-      const { data } = await axios.post(link, myForm, config);
+      const { data } = await axiosInstance.post("/api/v1/register", myForm, config);
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -28,13 +27,12 @@ export const login = createAsyncThunk(
   "auth/loginUser",
   async (myForm, { rejectWithValue }) => {
     try {
-      const link = "/api/v1/login";
       const config = {
         headers: {
           "Content-Type": "application/json",
         },
       };
-      const { data } = await axios.post(link, myForm, config);
+      const { data } = await axiosInstance.post("/api/v1/login", myForm, config);
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -49,14 +47,13 @@ export const forgotPassword = createAsyncThunk(
   "auth/forgotPassword",
   async (myForm, { rejectWithValue }) => {
     try {
-      const link = "/api/v1/password/forgot";
       const config = {
         headers: {
           "Content-Type": "application/json",
         },
       };
 
-      const { data } = await axios.post(link, myForm, config);
+      const { data } = await axiosInstance.post("/api/v1/password/forgot", myForm, config);
       return data;
     } catch (error) {
       return rejectWithValue(error.response?.data || "Forgot Password failed");
@@ -69,13 +66,16 @@ export const resetPassword = createAsyncThunk(
   "auth/resetPassword",
   async ({ myForm, token }, { rejectWithValue }) => {
     try {
-      const link = `/api/v1/password/reset/${token}`;
       const config = {
         headers: {
           "Content-Type": "application/json",
         },
       };
-      const { data } = await axios.put(link, myForm, config);
+      const { data } = await axiosInstance.put(
+        `/api/v1/password/reset/${token}`,
+        myForm,
+        config,
+      );
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -85,13 +85,12 @@ export const resetPassword = createAsyncThunk(
   },
 );
 
-// GENRATE TOKEN
+// REFRESH TOKEN
 export const refreshSession = createAsyncThunk(
   "auth/refreshSession",
   async (_, { rejectWithValue }) => {
     try {
-      const link = "/api/v1/refresh-token";
-      const { data } = await axios.post(link, {}, { withCredentials: true });
+      const { data } = await axiosInstance.post("/api/v1/refresh-token", {});
       return data;
     } catch (error) {
       return rejectWithValue(error.response?.data || "Session expired");
@@ -104,12 +103,10 @@ export const logout = createAsyncThunk(
   "auth/logoutUser",
   async (_, { rejectWithValue }) => {
     try {
-      const { data } = await axios.get("/api/v1/logout", {
-        withCredentials: true,
-      });
+      const { data } = await axiosInstance.get("/api/v1/logout");
       return data;
     } catch (error) {
-      return rejectWithValue(error.response.data || "Logout failed");
+      return rejectWithValue(error.response?.data || "Logout failed");
     }
   },
 );
@@ -192,7 +189,7 @@ const authSlice = createSlice({
         state.error = action.error.message || "Something went wrong";
       });
 
-    // FORGOT PASSWORD
+    // RESET PASSWORD
     builder
       .addCase(resetPassword.pending, (state) => {
         state.loading = true;

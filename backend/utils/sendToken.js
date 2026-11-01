@@ -2,6 +2,7 @@ import crypto from "crypto";
 const sendToken = async (user, res, statusCode) => {
   const accessToken = user.generateAccessToken();
   const refreshToken = user.generateRefreshToken();
+  const isProduction = process.env.NODE_ENV === "production";
 
   const hashedToken = crypto
     .createHash("sha256")
@@ -17,15 +18,17 @@ const sendToken = async (user, res, statusCode) => {
 
   const accessOptions = {
     httpOnly: true,
-    secure: true,
-    sameSite: "strict",
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    path: "/",
     maxAge: 15 * 60 * 1000,
   };
 
   const refreshOptions = {
     httpOnly: true,
-    secure: true,
-    sameSite: "strict",
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    path: "/",
     maxAge: 7 * 24 * 60 * 60 * 1000,
   };
 
@@ -35,7 +38,7 @@ const sendToken = async (user, res, statusCode) => {
     email: user.email,
     role: user.role,
     avatar: user.avatar,
-    createdAt:user.createdAt
+    createdAt: user.createdAt,
   };
 
   res

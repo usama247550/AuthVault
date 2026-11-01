@@ -1,14 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import axiosInstance from "../api/axiosInstance.js";
 
 // GET ALL USERS
 export const getAllUsers = createAsyncThunk(
   "admin/getAllUsers",
   async (_, { rejectWithValue }) => {
     try {
-      const link = "/api/v1/admin/users";
-      const { data } = await axios.get(link);
+      const { data } = await axiosInstance.get("/api/v1/admin/users");
       return data;
     } catch (error) {
       return rejectWithValue(error.response?.data || "Failed to fetch users");
@@ -21,8 +20,7 @@ export const getSingleUser = createAsyncThunk(
   "admin/getSingleUser",
   async (id, { rejectWithValue }) => {
     try {
-      const link = `/api/v1/admin/user/${id}`;
-      const { data } = await axios.get(link);
+      const { data } = await axiosInstance.get(`/api/v1/admin/user/${id}`);
 
       return data;
     } catch (error) {
@@ -36,13 +34,16 @@ export const updateUserRole = createAsyncThunk(
   "admin/updateUserRole",
   async ({ id, role }, { rejectWithValue }) => {
     try {
-      const link = `/api/v1/admin/user/${id}`;
       const config = {
         headers: {
           "Content-Type": "application/json",
         },
       };
-      const { data } = await axios.put(link, { role }, config);
+      const { data } = await axiosInstance.put(
+        `/api/v1/admin/user/${id}`,
+        { role },
+        config,
+      );
 
       return data;
     } catch (error) {
@@ -56,8 +57,7 @@ export const deleteUser = createAsyncThunk(
   "admin/deleteUser",
   async (id, { rejectWithValue }) => {
     try {
-      const link = `/api/v1/admin/user/${id}`;
-      const { data } = await axios.delete(link);
+      const { data } = await axiosInstance.delete(`/api/v1/admin/user/${id}`);
       return data;
     } catch (error) {
       return rejectWithValue(error.response?.data || "Failed to delete user");

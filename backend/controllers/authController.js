@@ -37,7 +37,7 @@ export const userRegister = catchAsyncError(async (req, res, next) => {
     },
   });
 
-  sendToken(user, res, 200);
+  await sendToken(user, res, 200);
 });
 export const userLogin = catchAsyncError(async (req, res, next) => {
   const { email, password } = req.body;
@@ -184,17 +184,21 @@ export const refreshToken = catchAsyncError(async (req, res, next) => {
 
   await user.save();
 
+  const isProduction = process.env.NODE_ENV === "production";
+
   res
     .cookie("accessToken", accessToken, {
       httpOnly: true,
-      secure: true,
-      sameSite: "strict",
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
+      path: "/",
       maxAge: 15 * 60 * 1000,
     })
     .cookie("refreshToken", newRefreshToken, {
       httpOnly: true,
-      secure: true,
-      sameSite: "strict",
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
+      path: "/",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     })
     .status(200)
@@ -215,9 +219,10 @@ export const logout = catchAsyncError(async (req, res, next) => {
 
   const options = {
     httpOnly: true,
+    path: "/",
     maxAge: 0,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
   };
 
   if (!token) {
